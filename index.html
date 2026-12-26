@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>معرض أعمال</title>
+  <meta id="metaDescription" name="description" content="" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: blob: data:; connect-src 'self' https: wss:; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="الصفحة الرئيسية">
+        <span class="brand__mark" aria-hidden="true"><span data-bind="brand_name"></span></span>
+        <span class="brand__name"><span data-bind="brand_name"></span><span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a href="#work">الأعمال</a>
+        <a href="#about">عنّي</a>
+        <a href="#skills">المهارات</a>
+      </nav>
+
+      <a class="btn btn--outline header__cta js-contact-link" href="#">
+        تواصل معي <span aria-hidden="true">↗</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="فتح القائمة">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="التنقل للجوال" hidden>
+      <a href="#work">الأعمال</a>
+      <a href="#about">عنّي</a>
+      <a href="#skills">المهارات</a>
+      <a class="js-contact-link" href="#">تواصل معي ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span><span data-bind="hero_eyebrow"></span></p>
+
+        <h1 class="hero__title" id="heroTitle">
+          <span class="hero__line reveal" style="--d: .05s"><span data-bind="hero_title_1"></span></span>
+          <span class="hero__line hero__line--outline reveal" style="--d: .14s"><span data-bind="hero_title_2"></span></span>
+        </h1>
+
+        <p class="hero__lead reveal" style="--d: .22s" data-bind="hero_lead"></p>
+
+        <div class="hero__actions reveal" style="--d: .3s">
+          <a class="btn btn--primary" href="#work">استعرض أعمالي <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--text" href="#about">تعرّف عليّ <span aria-hidden="true">←</span></a>
+        </div>
+
+        <dl class="hero__stats reveal" style="--d: .38s">
+          <div><dt data-bind="stat_1_label"></dt><dd data-bind="stat_1_number"></dd></div>
+          <div><dt data-bind="stat_2_label"></dt><dd data-bind="stat_2_number"></dd></div>
+          <div><dt data-bind="stat_3_label"></dt><dd data-bind="stat_3_number"></dd></div>
+        </dl>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true"><span></span> اسحب للأسفل</div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>تصميم واجهات</span><i>✦</i><span>تطوير أمامي</span><i>✦</i><span>هوية بصرية</span><i>✦</i><span>تجربة مستخدم</span><i>✦</i><span>Motion Design</span><i>✦</i>
+        </div>
+        <div class="marquee__group">
+          <span>تصميم واجهات</span><i>✦</i><span>تطوير أمامي</span><i>✦</i><span>هوية بصرية</span><i>✦</i><span>تجربة مستخدم</span><i>✦</i><span>Motion Design</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <section class="section work" id="work" aria-labelledby="workTitle">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="section__index">01 / الأعمال</span>
+            <h2 class="section__title" id="workTitle" data-bind="work_title"></h2>
+          </div>
+          <p class="section__desc" data-bind="work_desc"></p>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="تصفية المشاريع">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">الكل <sup id="filterCount">٠</sup></button>
+          <button class="filter" type="button" data-filter="web" aria-pressed="false">مواقع</button>
+          <button class="filter" type="button" data-filter="brand" aria-pressed="false">هوية</button>
+          <button class="filter" type="button" data-filter="app" aria-pressed="false">تطبيقات</button>
+        </div>
+
+        <div class="work-grid" id="workGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="aboutTitle">
+      <div class="container about__inner">
+        <div class="about__visual reveal">
+          <div class="about__frame">
+            <img src="assets/placeholder.svg" alt="صورة تعريفية" loading="lazy" />
+          </div>
+          <div class="about__badge">
+            <strong>✦</strong>
+            <small>معرض أعمالك</small>
+          </div>
+        </div>
+
+        <div class="about__content reveal">
+          <span class="section__index">02 / عنّي</span>
+          <h2 class="section__title" id="aboutTitle">
+            <span data-bind="about_title_1"></span><br />
+            <em data-bind="about_title_2"></em>
+          </h2>
+          <p data-bind="about_body_1"></p>
+          <p data-bind="about_body_2"></p>
+          <div class="about__note">
+            <span aria-hidden="true">✦</span>
+            <p data-bind="about_note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills" aria-labelledby="skillsTitle">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="section__index">03 / المهارات</span>
+            <h2 class="section__title" id="skillsTitle" data-bind="skills_title"></h2>
+          </div>
+          <p class="section__desc" data-bind="skills_desc"></p>
+        </div>
+
+        <div class="skills__grid" id="skillsGrid" aria-live="polite"></div>
+        <div class="stack reveal" id="stackList" aria-label="التقنيات"></div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="ctaTitle">
+      <div class="container">
+        <div class="cta__panel reveal">
+          <span class="section__index">04 / لنبدأ</span>
+          <h2 id="ctaTitle"><span data-bind="cta_title"></span> <span data-bind="cta_accent"></span></h2>
+          <a class="btn btn--primary btn--large js-contact-link" href="#">
+            ابدأ محادثة <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <a class="brand" href="#top" aria-label="العودة للأعلى">
+        <span class="brand__mark" aria-hidden="true"><span data-bind="brand_name"></span></span>
+        <span class="brand__name"><span data-bind="brand_name"></span><span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="footer__links" aria-label="روابط سريعة">
+        <a href="#work">الأعمال</a>
+        <a href="#about">عنّي</a>
+        <a href="#skills">المهارات</a>
+        <a class="js-contact-link" href="#">البريد</a>
+      </nav>
+
+      <p class="footer__meta">© <span id="year">2026</span> <span data-bind="brand_name"></span>. صُنع بعناية.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
